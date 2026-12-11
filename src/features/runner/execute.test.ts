@@ -18,6 +18,11 @@ describe('execute', () => {
     expect(r).toEqual({ stdout: 'Hola, Ana!\n' });
   });
 
+  it('una entrada con \\r\\n no deja \\r pegado al texto leído', async () => {
+    const r = await execute(py, 'n = input()\nx = float(input())\nprint(f"{n}: Q{x:.2f}")', 'Regla\r\n2.78\r\n', true);
+    expect(r.stdout).toBe('Regla: Q2.78\n');
+  });
+
   it('con quietPrompts, input("...") no imprime el mensaje', async () => {
     const code = 'n = input("Nombre: ")\nprint(n)';
     expect((await execute(py, code, 'Ana\n')).stdout).toBe('Nombre: Ana\n');
