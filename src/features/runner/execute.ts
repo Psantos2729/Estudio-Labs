@@ -31,7 +31,8 @@ export async function execute(
   py: PyodideAPI, code: string, stdin: string, quietPrompts = false, files: Record<string, string> = {},
 ): Promise<RunResult> {
   let stdout = '';
-  const lines = stdin.split('\n');
+  // Como Python real: "\r\n" (entradas guardadas desde Windows) cuenta como un solo salto de línea.
+  const lines = stdin.replace(/\r\n?/g, '\n').split('\n');
   if (lines.at(-1) === '') lines.pop();
   py.setStdout({ write: (buf) => ((stdout += new TextDecoder().decode(buf)), buf.length) });
   py.setStdin({ stdin: () => lines.shift() }); // undefined = fin de entrada → EOFError
