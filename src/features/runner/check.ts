@@ -9,12 +9,13 @@ export interface TestResult {
 }
 
 /**
- * Pasa si las líneas esperadas aparecen seguidas en la salida. No cuentan las líneas en blanco,
- * los espacios al final de cada línea ni el texto extra antes o después (p. ej. un título).
+ * Pasa si las palabras esperadas aparecen seguidas y en orden en la salida, sin importar cómo se
+ * reparten en líneas ni cuántos espacios hay entre ellas. El texto extra antes o después (p. ej. un
+ * título) no cuenta. Igual que exam_match() en la base (migración 028).
  */
 export function sameOutput(actual: string, expected: string): boolean {
-  const lines = (s: string) => `\n${s.split('\n').map((l) => l.trimEnd()).filter(Boolean).join('\n')}\n`;
-  return lines(actual).includes(lines(expected));
+  const words = (s: string) => ` ${s.split(/\s+/).filter(Boolean).join(' ')} `;
+  return words(actual).includes(words(expected));
 }
 
 /** Corre el código contra cada prueba pública, en orden. Los mensajes de input("...") no cuentan. */
