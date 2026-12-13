@@ -72,10 +72,16 @@ describe('sameOutput', () => {
     expect(sameOutput('7\r\n8', '7\n8\n')).toBe(true);
     expect(sameOutput('7\n8', '78')).toBe(false);
   });
-  it('ignora líneas en blanco y texto extra, pero no acepta líneas a medias', () => {
+  it('ignora líneas en blanco y texto extra, pero no acepta palabras a medias', () => {
     expect(sameOutput('\nResultado:\n\n7\n\n8\nfin\n', '7\n8\n')).toBe(true);
     expect(sameOutput('17\n8', '7\n8')).toBe(false);
     expect(sameOutput('8\n7', '7\n8')).toBe(false);
-    expect(sameOutput('  *', '*')).toBe(false); // la sangría importa (figuras con espacios)
+  });
+  it('no exige los mismos saltos de línea ni espacios', () => {
+    const want = 'Promedio: 70.00\nAprobados: 2\n';
+    expect(sameOutput('Promedio: 70.00 Aprobados: 2', want)).toBe(true);
+    expect(sameOutput('Promedio:   70.00\n\nAprobados:\t2', want)).toBe(true);
+    expect(sameOutput('Promedio: 70.0 Aprobados: 2', want)).toBe(false);
+    expect(sameOutput('Promedio:70.00 Aprobados: 2', want)).toBe(false);
   });
 });
