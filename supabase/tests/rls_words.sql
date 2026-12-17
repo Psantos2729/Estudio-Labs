@@ -14,3 +14,12 @@ do $$ begin
     'pegar dos palabras no pasa';
 end $$;
 select 'OK: calificación por palabras' as resultado;
+
+-- Migración 029: las comas cuentan como espacio.
+do $$ begin
+  assert public.exam_match('Vuelto: Q499, 4 x Q100, 1 x Q50', E'Vuelto: Q499\n4 x Q100\n1 x Q50\n'),
+    'comas entre las partes pasan';
+  assert public.exam_match(E'Hola Paolo!', 'Hola, Paolo!'), 'una coma de menos pasa';
+  assert not public.exam_match('Vuelto: Q49, 9', 'Vuelto: Q499'), 'una coma no une números';
+end $$;
+select 'OK: las comas no cuentan' as resultado;

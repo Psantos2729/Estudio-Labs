@@ -10,11 +10,11 @@ export interface TestResult {
 
 /**
  * Pasa si las palabras esperadas aparecen seguidas y en orden en la salida, sin importar cómo se
- * reparten en líneas ni cuántos espacios hay entre ellas. El texto extra antes o después (p. ej. un
- * título) no cuenta. Igual que exam_match() en la base (migración 028).
+ * reparten en líneas ni cuántos espacios o comas hay entre ellas. El texto extra antes o después
+ * (p. ej. un título) no cuenta. Igual que exam_match() en la base (migraciones 028 y 029).
  */
 export function sameOutput(actual: string, expected: string): boolean {
-  const words = (s: string) => ` ${s.split(/\s+/).filter(Boolean).join(' ')} `;
+  const words = (s: string) => ` ${s.split(/[\s,]+/).filter(Boolean).join(' ')} `;
   return words(actual).includes(words(expected));
 }
 

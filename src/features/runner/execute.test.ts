@@ -84,4 +84,8 @@ describe('sameOutput', () => {
     expect(sameOutput('Promedio: 70.0 Aprobados: 2', want)).toBe(false);
     expect(sameOutput('Promedio:70.00 Aprobados: 2', want)).toBe(false);
   });
+  it('las comas cuentan como espacio', () => {
+    expect(sameOutput('Vuelto: Q499, 4 x Q100, 1 x Q50', 'Vuelto: Q499\n4 x Q100\n1 x Q50\n')).toBe(true);
+    expect(sameOutput('Vuelto: Q49, 9', 'Vuelto: Q499')).toBe(false);
+  });
 });
